@@ -48,4 +48,11 @@ private class UnidadControllerTest {
         System.assertEquals(0, UnidadController.getUnidadesByIds(null).size());
         System.assertEquals(0, UnidadController.getUnidadesByIds(new List<Id>()).size());
     }
+
+    @IsTest
+    static void listsProjectsOrderedByName() {
+        List<Proyecto__c> projects = UnidadController.getProyectos();
+        System.assertEquals(2, projects.size());
+        System.assertEquals('Proyecto A', projects[0].Name);
+    }
 }

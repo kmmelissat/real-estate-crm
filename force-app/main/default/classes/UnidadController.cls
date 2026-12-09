@@ -30,6 +30,12 @@ public with sharing class UnidadController {
         return (List<Unidad__c>) Database.queryWithBinds(query, binds, AccessLevel.USER_MODE);
     }
 
+    // Proyectos para el filtro del catálogo (independiente de los filtros activos).
+    @AuraEnabled(cacheable=true)
+    public static List<Proyecto__c> getProyectos() {
+        return [SELECT Id, Name FROM Proyecto__c WITH USER_MODE ORDER BY Name LIMIT 200];
+    }
+
     @AuraEnabled(cacheable=true)
     public static List<Unidad__c> getUnidadesByIds(List<Id> ids) {
         if (ids == null || ids.isEmpty()) {
@@ -42,6 +48,7 @@ public with sharing class UnidadController {
             WHERE Id IN :ids
             WITH USER_MODE
             ORDER BY Precio__c ASC
+            LIMIT 200
         ];
     }
 }

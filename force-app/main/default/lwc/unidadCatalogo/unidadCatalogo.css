@@ -18,3 +18,19 @@
 .price { font-size: 1.4rem; font-weight: 700; color: #fb9d9c; margin: 0.25rem 0; }
 .meta { color: #6e6e73; font-size: 0.85rem; margin: 0; }
 .state { text-align: center; color: #6e6e73; padding: 3rem 0; }
+.photo { display: block; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; }
+.panel { background: #fff; border-radius: 20px; padding: 1.25rem; margin-bottom: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.panel-title { font-size: 1.2rem; font-weight: 700; margin: 0; color: #1c1c1e; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+.result { background: #ffe2cf; border-radius: 16px; padding: 1rem 1.25rem; }
+.result-main { display: flex; justify-content: space-between; align-items: baseline; }
+.result-label { color: #6e6e73; }
+.result-value { font-size: 1.8rem; font-weight: 700; color: #1c1c1e; }
+.error { color: #c23934; margin: 0.5rem 0; }
+.compare { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.compare th, .compare td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.compare thead th { color: #1c1c1e; }
+.compare tbody th { color: #6e6e73; font-weight: 500; }
+.cell.best { background: #fcefb6; font-weight: 600; border-radius: 8px; }

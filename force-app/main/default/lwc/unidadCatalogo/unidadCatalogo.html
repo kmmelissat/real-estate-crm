@@ -1,18 +1,73 @@
 <template>
     <div class="page">
         <header class="header">
-            <div>
-                <h1 class="title">Catálogo de unidades</h1>
-                <p class="subtitle">{total} unidades</p>
-            </div>
+            <h1 class="title">Catálogo de unidades</h1>
+            <p class="subtitle">{total} unidades</p>
         </header>
 
         <div class="filters">
             <lightning-combobox label="Proyecto" options={proyectoOptions} value="" onchange={handleProyecto}></lightning-combobox>
             <lightning-combobox label="Habitaciones" options={habitacionesOptions} value="" onchange={handleHabitaciones}></lightning-combobox>
-            <lightning-input type="number" label="Precio máximo (USD)" min="0" step="10000" onchange={handlePrecio}></lightning-input>
-            <lightning-button class="reset" variant="neutral" label="Limpiar" onclick={handleReset}></lightning-button>
+            <lightning-input data-filter type="number" label="Precio máximo (USD)" min="0" step="10000" onchange={handlePrecio}></lightning-input>
+            <lightning-button variant="neutral" label="Limpiar" onclick={handleReset}></lightning-button>
         </div>
+
+        <template lwc:if={showCalc}>
+            <section class="panel">
+                <div class="panel-head">
+                    <h2 class="panel-title">Calculadora de cuota</h2>
+                    <lightning-button-icon icon-name="utility:close" variant="bare" alternative-text="Cerrar" onclick={handleCloseCalc}></lightning-button-icon>
+                </div>
+                <p class="subtitle">{calcTitle}</p>
+                <div class="calc-grid">
+                    <lightning-input data-field="prima" type="number" label="Prima (%)" value={prima} min="0" max="99" step="1" onchange={handleCalcInput}></lightning-input>
+                    <lightning-input data-field="tasa" type="number" label="Tasa anual (%)" value={tasa} min="0" step="0.1" onchange={handleCalcInput}></lightning-input>
+                    <lightning-input data-field="plazo" type="number" label="Plazo (años)" value={plazo} min="1" max="50" step="1" onchange={handleCalcInput}></lightning-input>
+                </div>
+                <template lwc:if={calcError}>
+                    <p class="error">{calcError}</p>
+                </template>
+                <template lwc:if={calcView}>
+                    <div class="result">
+                        <div class="result-main">
+                            <span class="result-label">Cuota mensual</span>
+                            <span class="result-value">{calcView.cuota}</span>
+                        </div>
+                        <p class="meta">Financiado {calcView.financiado} · Intereses {calcView.intereses} · Total {calcView.total}</p>
+                    </div>
+                </template>
+            </section>
+        </template>
+
+        <template lwc:if={showCompare}>
+            <section class="panel">
+                <div class="panel-head">
+                    <h2 class="panel-title">Comparación</h2>
+                    <lightning-button variant="neutral" label="Limpiar selección" onclick={handleClearCompare}></lightning-button>
+                </div>
+                <table class="compare">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <template for:each={compareHeaders} for:item="h">
+                                <th key={h.key}>{h.nombre}</th>
+                            </template>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={compareRows} for:item="r">
+                            <tr key={r.label}>
+                                <th scope="row">{r.label}</th>
+                                <template for:each={r.cells} for:item="c">
+                                    <td key={c.key} class={c.className}>{c.value}</td>
+                                </template>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                <p class="meta">Lo mejor de cada fila aparece resaltado.</p>
+            </section>
+        </template>
 
         <template lwc:if={hasError}>
             <p class="state">No se pudieron cargar las unidades.</p>
@@ -23,18 +78,22 @@
         <template lwc:else>
             <div class="grid">
                 <template for:each={unidades} for:item="u">
-                    <a key={u.id} class="card" href={u.url}>
-                        <div class="photo">
+                    <div key={u.id} class="card">
+                        <a class="photo" href={u.url}>
                             <img src={u.imagen} alt={u.nombre} loading="lazy" />
                             <span class={u.badge}>{u.badgeLabel}</span>
-                        </div>
+                        </a>
                         <div class="body">
                             <p class="project">{u.proyecto}</p>
                             <h2 class="name">{u.nombre}</h2>
                             <p class="price">{u.precio}</p>
                             <p class="meta">{u.habitaciones} hab · {u.banos} baños · {u.area} m²</p>
+                            <div class="actions">
+                                <lightning-button data-id={u.id} variant={u.compareVariant} label={u.compareLabel} disabled={u.compareDisabled} onclick={handleToggleCompare}></lightning-button>
+                                <lightning-button data-id={u.id} variant="neutral" label="Calcular cuota" onclick={handleOpenCalc}></lightning-button>
+                            </div>
                         </div>
-                    </a>
+                    </div>
                 </template>
             </div>
         </template>

@@ -41,6 +41,12 @@ private class MortgageCalculatorTest {
         assertError(100000, 20, null, 30);
     }
 
+    @IsTest
+    static void rejectsOutOfRangeRateAndTerm() {
+        assertError(100000, 10, 150, 20);
+        assertError(100000, 10, 7, 51);
+    }
+
     private static void assertError(Decimal precio, Decimal prima, Decimal tasa, Integer plazo) {
         try {
             MortgageCalculator.calcular(precio, prima, tasa, plazo);

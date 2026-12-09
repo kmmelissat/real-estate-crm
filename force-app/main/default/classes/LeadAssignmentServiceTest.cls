@@ -3,7 +3,12 @@ private class LeadAssignmentServiceTest {
 
     @TestSetup
     static void setup() {
-        Id profileId = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1].Id;
+        // Independiente del idioma de la org: perfil estándar sin permisos de administrador
+        Id profileId = [
+            SELECT Id FROM Profile
+            WHERE UserType = 'Standard' AND PermissionsCustomizeApplication = false AND PermissionsModifyAllData = false
+            ORDER BY Name LIMIT 1
+        ].Id;
         Id permSetId = [SELECT Id FROM PermissionSet WHERE Name = 'CRM_Inmobiliario' LIMIT 1].Id;
 
         List<User> users = new List<User>();
@@ -45,7 +50,7 @@ private class LeadAssignmentServiceTest {
     static void bulkInsertBalancesLoadAndSkipsInactiveUsers() {
         List<User> agents = activeAgents();
         User inactive = [SELECT Id FROM User WHERE Username LIKE 'agent4%' LIMIT 1];
-        Set<Id> pool = new Map<Id, User>(agents).keySet();
+        Set<Id> pool = new Set<Id>(new Map<Id, User>(agents).keySet());
         pool.add(inactive.Id);
         LeadAssignmentService.poolOverride = pool;
 

@@ -20,6 +20,7 @@ public with sharing class LeadAssignmentService {
             WHERE IsActive = true
             AND Id IN (SELECT AssigneeId FROM PermissionSetAssignment WHERE PermissionSet.Name = :PERMISSION_SET)
             ORDER BY Id
+            LIMIT 500
         ]) {
             if (poolOverride == null || poolOverride.contains(u.Id)) {
                 poolIds.add(u.Id);

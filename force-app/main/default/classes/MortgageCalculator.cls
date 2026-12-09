@@ -15,11 +15,11 @@ public with sharing class MortgageCalculator {
         if (primaPct == null || primaPct < 0 || primaPct >= 100) {
             throw error('La prima debe estar entre 0 y 99.99%.');
         }
-        if (tasaAnual == null || tasaAnual <= 0) {
-            throw error('La tasa anual debe ser mayor a 0.');
+        if (tasaAnual == null || tasaAnual <= 0 || tasaAnual > 100) {
+            throw error('La tasa anual debe estar entre 0 y 100%.');
         }
-        if (plazoAnios == null || plazoAnios <= 0) {
-            throw error('El plazo debe ser mayor a 0 años.');
+        if (plazoAnios == null || plazoAnios <= 0 || plazoAnios > 50) {
+            throw error('El plazo debe estar entre 1 y 50 años.');
         }
 
         Decimal financed = precio * (100 - primaPct) / 100;
