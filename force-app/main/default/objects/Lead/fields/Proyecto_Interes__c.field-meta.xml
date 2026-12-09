@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proyecto_Interes__c</fullName>
+    <label>Proyecto de interés</label>
+    <description>Nombre del proyecto de la unidad de interés (para reportes)</description>
+    <type>Text</type>
+    <formula>Unidad_Interes__r.Proyecto__r.Name</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+</CustomField>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Visita</label>
+    <pluralLabel>Visitas</pluralLabel>
+    <description>Visita de un lead a una unidad</description>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <enableActivities>true</enableActivities>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <nameField>
+    <label>Número de visita</label>
+    <type>AutoNumber</type>
+    <displayFormat>VIS-{0000}</displayFormat>
+    <startingNumber>1</startingNumber>
+    </nameField>
+</CustomObject>

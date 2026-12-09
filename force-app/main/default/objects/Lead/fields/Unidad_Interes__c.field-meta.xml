@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unidad_Interes__c</fullName>
+    <label>Unidad de interés</label>
+    <type>Lookup</type>
+    <referenceTo>Unidad__c</referenceTo>
+    <relationshipLabel>Leads interesados</relationshipLabel>
+    <relationshipName>Leads_Interesados</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+</CustomField>
