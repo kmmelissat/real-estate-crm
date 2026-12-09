@@ -8,64 +8,28 @@
     <leftSection>
         <columnSize>Medium</columnSize>
                 <components>
-                    <chartAxisRange>Auto</chartAxisRange><chartSummary><aggregate>Sum</aggregate><axisBinding>y</axisBinding><column>RowCount</column></chartSummary>
                     <componentType>Bar</componentType>
-                    <displayUnits>Auto</displayUnits>
-                    <drillEnabled>false</drillEnabled>
-                    <drillToDetailEnabled>false</drillToDetailEnabled>
-                    <enableHover>true</enableHover>
-                    <expandOthers>true</expandOthers>
-                    <groupingColumn>Proyecto_Interes__c</groupingColumn>
                     <header>Leads por proyecto de interés</header>
-                    <legendPosition>Bottom</legendPosition>
-                    <maxValuesDisplayed>10</maxValuesDisplayed>
                     <report>CRM_Inmobiliario/Leads_por_Proyecto</report>
-                    <showPercentage>false</showPercentage>
-                    <showValues>true</showValues>
-                    <sortBy>RowLabelAscending</sortBy>
-                    <useReportChart>false</useReportChart>
+                    <chartAxisRange>Auto</chartAxisRange><sortBy>RowLabelAscending</sortBy><useReportChart>true</useReportChart>
                 </components>
     </leftSection>
     <middleSection>
         <columnSize>Medium</columnSize>
                 <components>
-                    <chartAxisRange>Auto</chartAxisRange><chartSummary><aggregate>Sum</aggregate><axisBinding>y</axisBinding><column>RowCount</column></chartSummary>
                     <componentType>Donut</componentType>
-                    <displayUnits>Auto</displayUnits>
-                    <drillEnabled>false</drillEnabled>
-                    <drillToDetailEnabled>false</drillToDetailEnabled>
-                    <enableHover>true</enableHover>
-                    <expandOthers>true</expandOthers>
-                    <groupingColumn>STATUS</groupingColumn>
                     <header>Leads por estado</header>
-                    <legendPosition>Bottom</legendPosition>
-                    <maxValuesDisplayed>10</maxValuesDisplayed>
                     <report>CRM_Inmobiliario/Leads_por_Estado</report>
-                    <showPercentage>false</showPercentage>
-                    <showValues>true</showValues>
-                    <sortBy>RowLabelAscending</sortBy>
-                    <useReportChart>false</useReportChart>
+                    <chartAxisRange>Auto</chartAxisRange><sortBy>RowLabelAscending</sortBy><useReportChart>true</useReportChart>
                 </components>
     </middleSection>
     <rightSection>
         <columnSize>Medium</columnSize>
                 <components>
-                    <chartAxisRange>Auto</chartAxisRange><chartSummary><aggregate>Sum</aggregate><axisBinding>y</axisBinding><column>RowCount</column></chartSummary>
                     <componentType>Column</componentType>
-                    <displayUnits>Auto</displayUnits>
-                    <drillEnabled>false</drillEnabled>
-                    <drillToDetailEnabled>false</drillToDetailEnabled>
-                    <enableHover>true</enableHover>
-                    <expandOthers>true</expandOthers>
-                    <groupingColumn>Unidad__c$Proyecto__c</groupingColumn>
                     <header>Unidades disponibles por proyecto</header>
-                    <legendPosition>Bottom</legendPosition>
-                    <maxValuesDisplayed>10</maxValuesDisplayed>
                     <report>CRM_Inmobiliario/Unidades_Disponibles_por_Proyecto</report>
-                    <showPercentage>false</showPercentage>
-                    <showValues>true</showValues>
-                    <sortBy>RowLabelAscending</sortBy>
-                    <useReportChart>false</useReportChart>
+                    <chartAxisRange>Auto</chartAxisRange><sortBy>RowLabelAscending</sortBy><useReportChart>true</useReportChart>
                 </components>
     </rightSection>
     <textColor>#000000</textColor>
