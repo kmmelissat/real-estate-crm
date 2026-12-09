@@ -8,7 +8,7 @@
     <leftSection>
         <columnSize>Medium</columnSize>
                 <components>
-                    <chartSummary><aggregate>RowCount</aggregate></chartSummary>
+                    <chartAxisRange>Auto</chartAxisRange><chartSummary><aggregate>Sum</aggregate><axisBinding>y</axisBinding><column>RowCount</column></chartSummary>
                     <componentType>Bar</componentType>
                     <displayUnits>Auto</displayUnits>
                     <drillEnabled>false</drillEnabled>
@@ -29,7 +29,7 @@
     <middleSection>
         <columnSize>Medium</columnSize>
                 <components>
-                    <chartSummary><aggregate>RowCount</aggregate></chartSummary>
+                    <chartAxisRange>Auto</chartAxisRange><chartSummary><aggregate>Sum</aggregate><axisBinding>y</axisBinding><column>RowCount</column></chartSummary>
                     <componentType>Donut</componentType>
                     <displayUnits>Auto</displayUnits>
                     <drillEnabled>false</drillEnabled>
@@ -50,7 +50,7 @@
     <rightSection>
         <columnSize>Medium</columnSize>
                 <components>
-                    <chartSummary><aggregate>RowCount</aggregate></chartSummary>
+                    <chartAxisRange>Auto</chartAxisRange><chartSummary><aggregate>Sum</aggregate><axisBinding>y</axisBinding><column>RowCount</column></chartSummary>
                     <componentType>Column</componentType>
                     <displayUnits>Auto</displayUnits>
                     <drillEnabled>false</drillEnabled>

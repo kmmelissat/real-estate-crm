@@ -125,6 +125,10 @@
         <field>Lead.Proyecto_Interes__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <applicationVisibilities>
+        <application>CRM_Inmobiliario</application>
+        <visible>true</visible>
+    </applicationVisibilities>
     <tabSettings>
         <tab>Proyecto__c</tab>
         <visibility>Visible</visibility>

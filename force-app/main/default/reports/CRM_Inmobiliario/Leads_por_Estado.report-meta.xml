@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
-    <columns><field>FULL_NAME</field></columns>
-    <columns><field>Presupuesto__c</field></columns>
+    <columns><field>LAST_NAME</field></columns>
+    <columns><field>Lead.Presupuesto__c</field></columns>
     <columns><field>CREATED_DATE</field></columns>
     <description>Leads agrupados por estado</description>
     <format>Summary</format>
@@ -13,7 +13,7 @@
     <name>Leads por estado</name>
     <params><name>co</name><value>1</value></params>
     <reportType>LeadList</reportType>
-    <scope>organization</scope>
+    <scope>user</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
