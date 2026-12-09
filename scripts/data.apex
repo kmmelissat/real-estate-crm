@@ -5,13 +5,13 @@
 List<Proyecto__c> projects = new List<Proyecto__c>{
     new Proyecto__c(Name = 'Torres del Valle', Ciudad__c = 'San Salvador', Pais__c = 'SV',
         Desarrolladora__c = 'Grupo Cuscatlán Desarrollos', Estado__c = 'Construcción',
-        Imagen_URL__c = 'https://example.com/img/torres-del-valle.jpg'),
+        Imagen_URL__c = 'https://picsum.photos/seed/torres-del-valle/800/500'),
     new Proyecto__c(Name = 'Vista Volcanes', Ciudad__c = 'Ciudad de Guatemala', Pais__c = 'GT',
         Desarrolladora__c = 'Inmobiliaria Quetzal', Estado__c = 'Preventa',
-        Imagen_URL__c = 'https://example.com/img/vista-volcanes.jpg'),
+        Imagen_URL__c = 'https://picsum.photos/seed/vista-volcanes/800/500'),
     new Proyecto__c(Name = 'Marea Azul Residences', Ciudad__c = 'Ciudad de Panamá', Pais__c = 'PA',
         Desarrolladora__c = 'Istmo Properties', Estado__c = 'Entregado',
-        Imagen_URL__c = 'https://example.com/img/marea-azul.jpg')
+        Imagen_URL__c = 'https://picsum.photos/seed/marea-azul/800/500')
 };
 insert projects;
 
@@ -43,6 +43,7 @@ List<List<Object>> pa = new List<List<Object>>{
 };
 List<List<List<Object>>> allUnits = new List<List<List<Object>>>{ sv, gt, pa };
 
+Set<Integer> soldIdx = new Set<Integer>{ 2, 4, 5, 9, 13, 16 };
 List<Unidad__c> units = new List<Unidad__c>();
 for (Integer p = 0; p < projects.size(); p++) {
     for (List<Object> u : allUnits[p]) {
@@ -53,8 +54,8 @@ for (Integer p = 0; p < projects.size(); p++) {
             Banos__c = (Integer) u[2],
             Area_m2__c = (Decimal) u[3],
             Precio__c = (Integer) u[4],
-            Disponible__c = Math.mod(units.size(), 5) != 4, // ~1 de cada 5 vendida
-            Imagen_URL__c = 'https://example.com/img/' + projects[p].Name.toLowerCase().replace(' ', '-') + '/' + (String) u[0] + '.jpg'
+            Disponible__c = !soldIdx.contains(units.size()), // unidades vendidas/reservadas
+            Imagen_URL__c = 'https://picsum.photos/seed/' + projects[p].Name.toLowerCase().replace(' ', '-') + '-' + (String) u[0] + '/600/400'
         ));
     }
 }
@@ -74,10 +75,30 @@ List<Lead> leads = new List<Lead>{
     new Lead(FirstName = 'Gabriela', LastName = 'Cruz', Company = 'Particular', Email = 'gabriela.cruz@example.com', Phone = '+503 7345 6789', Presupuesto__c = 220000)
 };
 // Unidad de interés: índices de units elegidos para que encajen con el presupuesto
+List<String> statuses = new List<String>{ 'Working - Contacted', 'Open - Not Contacted', 'Qualified', 'Working - Contacted', 'Qualified', 'Open - Not Contacted', 'Working - Contacted', 'Qualified', 'Qualified', 'Open - Not Contacted' };
+List<String> ratings = new List<String>{ 'Warm', 'Cold', 'Hot', 'Warm', 'Hot', 'Hot', 'Hot', 'Hot', 'Hot', 'Warm' };
+List<String> sources = new List<String>{ 'Web', 'Phone Inquiry', 'Partner Referral', 'Web', 'Web', 'Phone Inquiry', 'Partner Referral', 'Web', 'Partner Referral', 'Phone Inquiry' };
 List<Integer> interest = new List<Integer>{ 1, 0, 5, 7, 9, 11, 13, 16, 17, 4 };
 for (Integer i = 0; i < leads.size(); i++) {
     leads[i].Unidad_Interes__c = units[interest[i]].Id;
+    leads[i].Status = statuses[i];
+    leads[i].Rating = ratings[i];
+    leads[i].LeadSource = sources[i];
 }
 insert leads;
 
-System.debug('Creados: ' + projects.size() + ' proyectos, ' + units.size() + ' unidades, ' + leads.size() + ' leads.');
+// --- Visitas (agendadas, realizadas y canceladas) ---
+// Nota: desactivar el flow Lead_Nuevo_Seguimiento antes de correr este script.
+List<Visita__c> visits = new List<Visita__c>();
+List<String> vStates = new List<String>{ 'Realizada', 'Agendada', 'Realizada', 'Agendada', 'Cancelada', 'Agendada', 'Realizada', 'Agendada' };
+for (Integer i = 0; i < vStates.size(); i++) {
+    visits.add(new Visita__c(
+        Lead__c = leads[i].Id,
+        Unidad__c = units[interest[i]].Id,
+        Estado__c = vStates[i],
+        Fecha__c = vStates[i] == 'Realizada' ? Date.today().addDays(-3 - i) : Date.today().addDays(2 + i)
+    ));
+}
+insert visits;
+
+System.debug('Creados: ' + projects.size() + ' proyectos, ' + units.size() + ' unidades, ' + leads.size() + ' leads, ' + visits.size() + ' visitas.');
