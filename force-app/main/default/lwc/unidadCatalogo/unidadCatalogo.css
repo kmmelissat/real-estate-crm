@@ -1,0 +1,20 @@
+.page { padding: 1.5rem; background: #fffaf9; min-height: 100%; }
+.title { font-size: 1.75rem; font-weight: 700; color: #1c1c1e; margin: 0; }
+.subtitle { color: #6e6e73; margin: 0.25rem 0 1rem; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: end;
+    background: #fff; padding: 1rem; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.card { display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: transform 250ms ease, box-shadow 250ms ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(251,157,156,0.35); }
+.photo { position: relative; height: 170px; background: #ffe2cf; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.badge-ok { background: #fcefb6; color: #1c1c1e; }
+.badge-off { background: #1c1c1e; color: #fff; }
+.body { padding: 1rem 1.1rem 1.2rem; }
+.project { color: #6e6e73; font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.04em; }
+.name { font-size: 1.15rem; font-weight: 600; margin: 0.15rem 0; color: #1c1c1e; }
+.price { font-size: 1.4rem; font-weight: 700; color: #fb9d9c; margin: 0.25rem 0; }
+.meta { color: #6e6e73; font-size: 0.85rem; margin: 0; }
+.state { text-align: center; color: #6e6e73; padding: 3rem 0; }

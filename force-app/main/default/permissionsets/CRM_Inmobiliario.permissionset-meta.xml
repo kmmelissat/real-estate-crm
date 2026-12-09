@@ -141,4 +141,8 @@
         <tab>Visita__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>
+    <tabSettings>
+        <tab>Catalogo_Unidades</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>

@@ -7,6 +7,7 @@
     <uiType>Lightning</uiType>
     <tabs>standard-Lead</tabs>
     <tabs>Proyecto__c</tabs>
+    <tabs>Catalogo_Unidades</tabs>
     <tabs>Unidad__c</tabs>
     <tabs>Visita__c</tabs>
     <tabs>standard-Task</tabs>

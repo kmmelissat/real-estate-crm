@@ -1,0 +1,42 @@
+<template>
+    <div class="page">
+        <header class="header">
+            <div>
+                <h1 class="title">Catálogo de unidades</h1>
+                <p class="subtitle">{total} unidades</p>
+            </div>
+        </header>
+
+        <div class="filters">
+            <lightning-combobox label="Proyecto" options={proyectoOptions} value="" onchange={handleProyecto}></lightning-combobox>
+            <lightning-combobox label="Habitaciones" options={habitacionesOptions} value="" onchange={handleHabitaciones}></lightning-combobox>
+            <lightning-input type="number" label="Precio máximo (USD)" min="0" step="10000" onchange={handlePrecio}></lightning-input>
+            <lightning-button class="reset" variant="neutral" label="Limpiar" onclick={handleReset}></lightning-button>
+        </div>
+
+        <template lwc:if={hasError}>
+            <p class="state">No se pudieron cargar las unidades.</p>
+        </template>
+        <template lwc:elseif={isEmpty}>
+            <p class="state">No hay unidades con esos filtros.</p>
+        </template>
+        <template lwc:else>
+            <div class="grid">
+                <template for:each={unidades} for:item="u">
+                    <a key={u.id} class="card" href={u.url}>
+                        <div class="photo">
+                            <img src={u.imagen} alt={u.nombre} loading="lazy" />
+                            <span class={u.badge}>{u.badgeLabel}</span>
+                        </div>
+                        <div class="body">
+                            <p class="project">{u.proyecto}</p>
+                            <h2 class="name">{u.nombre}</h2>
+                            <p class="price">{u.precio}</p>
+                            <p class="meta">{u.habitaciones} hab · {u.banos} baños · {u.area} m²</p>
+                        </div>
+                    </a>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>
